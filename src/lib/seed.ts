@@ -4,6 +4,34 @@ export const SEED: Array<
   Omit<Oportunidade, "origem" | "fonteId" | "fonteUrl" | "subtitulo" | "imagemUrl">
 > = [
   {
+    id: "next-ai-grupo-olx",
+    titulo: "Next AI: Programa de Trainee em IA do Grupo OLX",
+    tipo: "estagio",
+    organizacao: "Grupo OLX",
+    descricao:
+      "Programa de trainee em inteligência artificial com contrato CLT de 12 meses, trabalho flexível e encontros presenciais em São Paulo. É voltado a quem mora na Grande São Paulo e já usou IA em projetos acadêmicos, pessoais ou profissionais. As inscrições vão até 4 de dezembro de 2026.",
+    area: "Ciência da Computação",
+    nivel: "todos",
+    modalidade: "hibrido",
+    pais: "Brasil",
+    cidade: "São Paulo",
+    beneficio: "Salário de R$ 12 mil e benefícios.",
+    prazoInscricao: "2026-12-04",
+    dataInicio: null,
+    dataFim: null,
+    urlInscricao:
+      "https://vagas.academiadouniversitario.com.br/programas/next-ai-programa-de-trainee-em-ia-do-grupo-olx",
+    requisitos: [
+      "Morar na Grande São Paulo.",
+      "Estar no último ano da graduação ou cursar pós-graduação, MBA, mestrado ou doutorado em universidade brasileira, ou ter concluído a formação há até dois anos.",
+      "Ter prática com ferramentas de IA em projetos acadêmicos, pessoais ou profissionais.",
+    ],
+    tags: ["Trainee", "Inteligência artificial", "Grupo OLX"],
+    vagas: null,
+    criadoEm: "2026-11-30T17:30:00.000Z",
+    atualizadoEm: "2026-11-30T17:30:00.000Z",
+  },
+  {
     id: "cepedi-residencia-em-games-turma-2",
     titulo: "Residência em Games: 600 vagas gratuitas na Bahia e em Sergipe",
     tipo: "curso",
