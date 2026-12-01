@@ -25,6 +25,7 @@ export const SEED: Array<
       "Morar na Grande São Paulo.",
       "Estar no último ano da graduação ou cursar pós-graduação, MBA, mestrado ou doutorado em universidade brasileira, ou ter concluído a formação há até dois anos.",
       "Ter prática com ferramentas de IA em projetos acadêmicos, pessoais ou profissionais.",
+      "Ter base em programação.",
     ],
     tags: ["Trainee", "Inteligência artificial", "Grupo OLX"],
     vagas: null,
