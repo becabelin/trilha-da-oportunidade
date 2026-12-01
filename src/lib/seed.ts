@@ -10,7 +10,7 @@ export const SEED: Array<
     organizacao: "Grupo OLX",
     descricao:
       "Programa de trainee em inteligência artificial com contrato CLT de 12 meses, trabalho flexível e encontros presenciais em São Paulo. É voltado a quem mora na Grande São Paulo e já usou IA em projetos acadêmicos, pessoais ou profissionais. As inscrições vão até 4 de dezembro de 2026.",
-    area: "Ciência da Computação",
+    area: "Multidisciplinar",
     nivel: "todos",
     modalidade: "hibrido",
     pais: "Brasil",
