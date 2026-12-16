@@ -196,7 +196,7 @@ function getStore(): Store {
   if (!globalForStore.__trilha1000devs2026) {
     globalForStore.__trilha1000devs2026 = createStore();
     sanitizar(globalForStore.__trilha1000devs2026);
-    const seedsPublicaveis = SEED.filter(valeNoMural);
+    const seedsPublicaveis = SEED.filter((item) => !ehPaginaDeReferencia(item.urlInscricao));
     const seedIds = new Set(seedsPublicaveis.map((item) => item.id));
     const seedUrls = new Set(seedsPublicaveis.map((item) => item.urlInscricao));
     let added = false;
