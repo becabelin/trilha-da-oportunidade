@@ -22,6 +22,7 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/", label: "Mural" },
+  { href: "/estudos", label: "Estudos e formação" },
   { href: "/sobre", label: "Sobre" },
   { href: "/docs", label: "API" },
 ];
