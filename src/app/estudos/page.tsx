@@ -10,6 +10,20 @@ export const metadata: Metadata = pageSocial("/estudos", title, description);
 
 const secoes = [
   {
+    "id": "oportunidades",
+    "title": "Oportunidades de formação",
+    "description": "Acompanhe chamadas de formação e confira a etapa de inscrição em cada anúncio.",
+    "items": [
+      [
+        "IT For Girls 2027",
+        "NTT DATA e WoMakersCode · Pré-inscrição",
+        "Programa para mulheres interessadas em tecnologia. Para receber o link da pré-inscrição, comente EU QUERO na publicação da WoMakersCode. Pré-inscrição não garante vaga.",
+        "https://www.instagram.com/p/DhBRn_MjTku/",
+        "Ver anúncio da pré-inscrição"
+      ]
+    ]
+  },
+  {
     "id": "cursos",
     "title": "Cursos online",
     "description": "Compare o que é gratuito, o que dá direito a certificado e o que exige pagamento.",
