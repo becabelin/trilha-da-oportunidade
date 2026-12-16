@@ -4,6 +4,7 @@ import {
   ehHubSantanderOpenAcademy,
   ehLixoDeColeta,
   ehNomeDeFonte,
+  ehPaginaDeReferencia,
   ehSubtituloMolde,
   ehUrlDeMapa,
   enxugarFicha,
@@ -113,6 +114,7 @@ function mesmaUrl(a: string, b: string) {
 function valeNoMural(item: Oportunidade) {
   if (ehHubSantanderOpenAcademy(item.urlInscricao)) return false;
   if (ehUrlDeMapa(item.urlInscricao)) return false;
+  if (ehPaginaDeReferencia(item.urlInscricao)) return false;
   if (item.origem !== "coleta") return true;
   if (item.fonteUrl && mesmaUrl(item.urlInscricao, item.fonteUrl)) return false;
   if (ehLixoDeColeta(item)) return false;

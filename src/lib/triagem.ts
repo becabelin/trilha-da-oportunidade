@@ -62,6 +62,118 @@ export function ehHubSantanderOpenAcademy(url: string) {
   }
 }
 
+// Páginas de referência revisadas: o coletor pode navegar por elas, mas não criar fichas.
+const URLS_DE_REFERENCIA = new Set([
+  "aiesec.org.br/do-sonho-a-acao-o-impacto-real-de-uma-juventude-que-lidera",
+  "aiesec.org.br/o-que-voce-pode-aprender-vivendo-em-uma-nova-cultura",
+  "aiesec.org.br/transformando-o-mundo-a-influencia-poderosa-da-juventude-e-o-papel-vital-da-aiesec",
+  "aiesec.org.br/voce-esta-vivendo-ou-apenas-esperando-o-momento-certo-por-que-a-cautela-e-inimiga-da-juventude",
+  "blog.bolsamaisbrasil.com.br/2024/10/09/a-importancia-essencial-do-estagio-na-sua-jornada-profissional",
+  "cad.capes.gov.br/ato-administrativo",
+  "chevening.org/fellowships/host-a-fellowship",
+  "chevening.org/scholarships/application-timeline",
+  "chevening.org/scholarships/find-a-course",
+  "chevening.org/scholarships/who-can-apply",
+  "chevening.org/scholarships/why-study-in-the-uk",
+  "chevening.org/who-can-apply",
+  "chevening.org/who-can-apply-for-a-chevening-asean-scholarship",
+  "chevening.org/who-can-apply-for-a-chevening-sids-scholarship",
+  "cnnbrasil.com.br/tudo-sobre/bolsa-de-valores",
+  "daad.de/en/studying-in-germany/scholarships/funding-options",
+  "daad.de/en/studying-in-germany/scholarships/information-for-scholarship-applicants",
+  "daad.de/en/studying-in-germany/scholarships/music-art",
+  "dandad.org/work/d-ad-awards-archive",
+  "dfbwaward.com/premiado/refrigeradores-electrolux-experience-bf",
+  "engajamundo.org/alerta-ativismo-missao-impossivel-para-katia-abreu-na-cop26",
+  "engajamundo.org/posicionamentos-que-levamos-para-glasgow-cop26",
+  "fapemig.br",
+  "fapemig.br/auxilios-e-bolsas/areas-prioritarias",
+  "fapemig.br/auxilios-e-bolsas/diretrizes-e-politicas",
+  "fapemig.br/auxilios-e-bolsas/linhas-de-fomento",
+  "fapemig.br/auxilios-e-bolsas/quem-apoiamos",
+  "fapemig.br/auxilios-e-bolsas/valores-de-auxilios-e-bolsas",
+  "fapemig.br/oportunidades/chamadas-e-editais",
+  "fapesp.br/17416",
+  "fapesp.br/5376",
+  "fapesp.br/bolsas",
+  "fapesp.br/chamadas",
+  "fapesp.br/chamadas-html",
+  "fapesp.br/financeiro",
+  "fapesp.br/oportunidades",
+  "fapesp.br/reservatecnica/formulario_justificativa_recursos_09-2013.xlsx",
+  "fiocruz.br/concurso-fiocruz-concursos-anteriores",
+  "fiocruz.br/divulgacao-cientifica-na-fiocruz",
+  "fiocruz.br/editais-com-versoes-acessiveis",
+  "fiocruz.br/editora-fiocruz",
+  "fiocruz.br/nas-feiras-e-congressos",
+  "fiocruz.br/onde-encontrar",
+  "fiocruz.br/paginas-especiais",
+  "forbes.com.br/forbes-money/2026/08/ipo-shein-bolsa-hong-kong",
+  "g1.globo.com/ba/bahia/cidade/porto-seguro",
+  "g1.globo.com/ba/bahia/cidade/teixeira-de-freitas",
+  "g1.globo.com/economia/noticia/2026/08/24/braskem-cai-53percent-apos-b3-anunciar-exclusao-de-acoes-dos-indices-da-bolsa.ghtml",
+  "g1.globo.com/loterias/mega-sena/noticia/2026/08/25/mega-sena-concurso-3049-confira-os-numeros-sorteados.ghtml",
+  "g1.globo.com/pi/piaui/noticia/2026/08/24/agressao-condominio.ghtml",
+  "gcub.org.br/eventos/resultados-da-primeira-fase-analise-da-consistencia-documental",
+  "gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/avaliacao",
+  "gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas",
+  "gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais/bolsas-e-auxilios-internacionais",
+  "gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-no-pais/programas-institucionais-no-pais",
+  "gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/programas-estrategicos/programas-estrategicos",
+  "gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/plano-nacional-de-pos-graduacao-pnpg/plano-nacional-de-pos-graduacao-pnpg",
+  "gov.br/capes/pt-br/assuntos/editais-e-resultados-capes",
+  "gov.br/capes/pt-br/assuntos/noticias-defeso-eleitoral/avaliacao-da-pos-graduacao-mede-qualidade-impacto-cientifico-e-formacao-de-pesquisadores",
+  "gov.br/capes/pt-br/assuntos/noticias-defeso-eleitoral/mestrado-profissional-ou-academico-qual-caminho-combina-com-voce",
+  "gov.br/capes/pt-br/centrais-de-conteudo/revista-brasileira-de-pos-graduacao",
+  "gov.br/cnpq/pt-br/acesso-a-informacao",
+  "gov.br/cnpq/pt-br/acesso-a-informacao/bolsas-e-auxilios",
+  "gov.br/cnpq/pt-br/acesso-a-informacao/bolsas-e-auxilios/apresentacao",
+  "gov.br/cnpq/pt-br/acesso-a-informacao/bolsas-e-auxilios/bolsistas-egressos",
+  "gov.br/cnpq/pt-br/acesso-a-informacao/bolsas-e-auxilios/copy_of_modalidades",
+  "gov.br/cnpq/pt-br/acesso-a-informacao/bolsas-e-auxilios/mapa-de-fomento-em-ciencia-tecnologia-e-inovacao",
+  "gov.br/cnpq/pt-br/acesso-a-informacao/bolsas-e-auxilios/prestacao-de-contas",
+  "gov.br/cnpq/pt-br/acesso-a-informacao/dados-abertos/paineis-de-dados/painel-de-chamadas-de-bolsas-de-produtividade-pq",
+  "gov.br/cnpq/pt-br/chamadas/abertas-para-submissao",
+  "gov.br/cnpq/pt-br/chamadas/analise-em-andamento",
+  "gov.br/cnpq/pt-br/chamadas/resultados-publicados",
+  "gov.br/mec/pt-br/acesso-a-informacao/participacao-social",
+  "gov.br/mec/pt-br/acesso-a-informacao/participacao-social/conferencias",
+  "gov.br/mec/pt-br/acesso-a-informacao/perguntas-frequentes",
+  "gov.br/mec/pt-br/acesso-a-informacao/servidores/concurso-publico",
+  "gov.br/mec/pt-br/centrais-de-conteudo",
+  "gov.br/pt-br/temas-em-destaque",
+  "gov.br/trabalho-e-emprego/pt-br/assuntos/aprendiz",
+  "gov.br/trabalho-e-emprego/pt-br/assuntos/aprendizagem-profissional",
+  "mestradoprofissional.fipecafi.org",
+  "meutudo.com.br/blog/universidade-gratuita",
+  "mulheresdeproduto.com/doar-1",
+  "noticias.portaldaindustria.com.br/autores/sara-meneses",
+  "noticias.portaldaindustria.com.br/busca",
+  "obmep.org.br/links.htm",
+  "pt.surveymonkey.com/r/release-tag-harald",
+  "querobolsa.com.br/central-de-ajuda/sobre-o-querobolsa",
+  "querobolsa.com.br/revista/melhores-instituicoes-particulares-de-pos-graduacao",
+  "scholars4dev.com/6499/scholarships-in-usa-for-international-students",
+  "scholarshipregion.com/uk-student-visa-financial-requirements",
+  "senai.portaldaindustria.com.br",
+  "sites.google.com/risefortheworld.org/risefortheworld/fellow-handbook",
+  "www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database",
+  "youth.europa.eu/home_pt",
+  "youtube.com/sistemafirjan",
+]);
+
+export function ehPaginaDeReferencia(url?: string | null) {
+  if (!url) return false;
+  try {
+    const { hostname, pathname } = new URL(url);
+    const chave = hostname.replace(/^www\./i, "").toLowerCase() +
+      pathname.replace(/\/+$/, "").toLowerCase();
+    return URLS_DE_REFERENCIA.has(chave);
+  } catch {
+    return false;
+  }
+}
+
 function blobDe(input: { titulo: string; descricao: string; url?: string }) {
   return `${input.titulo}\n${input.descricao}\n${input.url ?? ""}`;
 }
@@ -99,6 +211,7 @@ export function ehLixoDeColeta(input: { titulo: string; descricao: string; url?:
   if (/\be-?books?\b/i.test(titulo) && /download|formul[aá]rio|materiais/i.test(blob)) return true;
   if (input.url && /\/(materiais(?:-[a-z]+)?|ebooks?)(\/|$)/i.test(input.url)) return true;
   if (input.url && ehUrlDeMapa(input.url)) return true;
+  if (ehPaginaDeReferencia(input.url)) return true;
   if (/^awards overview$/i.test(titulo)) return true;
   if (
     /\b(apostas?|bets)\b/i.test(blob) &&
@@ -243,7 +356,7 @@ export function tituloColetavel(
   descricao = "",
   url?: string | null
 ): string | null {
-  if (ehUrlDeMapa(url)) return null;
+  if (ehUrlDeMapa(url) || ehPaginaDeReferencia(url)) return null;
   const limpo = tituloForaDoEndereco(titulo, descricao);
   if (pareceEndereco(limpo) || pareceNomeDeMarca(limpo)) return null;
   return limpo;

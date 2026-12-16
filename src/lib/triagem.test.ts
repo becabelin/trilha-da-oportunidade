@@ -134,3 +134,30 @@ test("conferências diferentes no mesmo ano não se misturam", () => {
     false
   );
 });
+
+test("links institucionais, cronogramas e arquivos não viram vagas", () => {
+  for (const url of [
+    "https://www.gov.br/cnpq/pt-br/acesso-a-informacao",
+    "https://chevening.org/scholarships/application-timeline/?utm_source=site",
+    "https://www.dandad.org/work/d-ad-awards-archive/",
+    "https://www.gov.br/capes/pt-br/assuntos/editais-e-resultados-capes",
+  ]) {
+    const titulo = "Bolsa integral com inscrições contínuas";
+    const descricao = "Oportunidade para estudantes de mestrado e doutorado.";
+    assert.equal(tituloColetavel(titulo, descricao, url), null);
+    assert.equal(pareceOportunidade({ titulo, descricao, url }), false);
+  }
+});
+
+test("a regra não descarta chamadas reais ou bolsas de fluxo contínuo", () => {
+  for (const url of [
+    "https://fapesp.br/bolsas/ic",
+    "https://www.chevening.org/scholarship/brazil/",
+    "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-30-2026/chamada-publica-cnpq-N-30-2026",
+  ]) {
+    const titulo = "Bolsa de estudos para mestrado";
+    const descricao = "Edital da bolsa de pesquisa com informações sobre inscrição e requisitos.";
+    assert.equal(tituloColetavel(titulo, descricao, url), titulo);
+    assert.equal(pareceOportunidade({ titulo, descricao, url }), true);
+  }
+});

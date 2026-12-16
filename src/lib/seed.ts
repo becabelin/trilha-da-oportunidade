@@ -4,6 +4,34 @@ export const SEED: Array<
   Omit<Oportunidade, "origem" | "fonteId" | "fonteUrl" | "subtitulo" | "imagemUrl">
 > = [
   {
+    "id": "application-timeline",
+    "titulo": "Bolsa Chevening para mestrado no Reino Unido (2027–2028)",
+    "tipo": "bolsa",
+    "organizacao": "Chevening / Governo do Reino Unido",
+    "descricao": "Bolsa integral para cursar um mestrado de um ano no Reino Unido. As inscrições para brasileiras e brasileiros no ciclo 2027–2028 encerraram em 6 de outubro de 2026. A página oficial do programa para o Brasil informa o status e orienta sobre as próximas edições.",
+    "area": "Multidisciplinar",
+    "nivel": "pos-graduacao",
+    "modalidade": "presencial",
+    "pais": "Reino Unido",
+    "cidade": null,
+    "beneficio": "Bolsa integral para mestrado de um ano",
+    "prazoInscricao": "2026-10-06",
+    "dataInicio": null,
+    "dataFim": null,
+    "urlInscricao": "https://www.chevening.org/scholarship/brazil/",
+    "requisitos": [
+      "Conferir os critérios de elegibilidade da edição na página oficial para o Brasil."
+    ],
+    "tags": [
+      "Chevening",
+      "Mestrado",
+      "Reino Unido"
+    ],
+    "vagas": null,
+    "criadoEm": "2026-08-24T13:23:50.646Z",
+    "atualizadoEm": "2026-12-16T18:52:00.000Z"
+  },
+  {
     id: "cepedi-residencia-em-games-turma-2",
     titulo: "Residência em Games: 600 vagas gratuitas na Bahia e em Sergipe",
     tipo: "curso",
