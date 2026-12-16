@@ -49,7 +49,8 @@ export default async function HomePage({
   const initialResult = listOportunidades({
     ...filtros,
     page: 1,
-    limit: MURAL_PAGE_SIZE_MAX,
+    // Lote extra: o primeiro clique em “Ver mais” não precisa da rede.
+    limit: MURAL_PAGE_SIZE_MAX * 2,
   });
   const tax = taxonomia();
   const initialTaxonomia = {
@@ -64,7 +65,7 @@ export default async function HomePage({
 
   return (
     <div className="flex flex-col bg-background">
-      <JsonLd data={itemListSchema(initialResult.data)} />
+      <JsonLd data={itemListSchema(initialResult.data.slice(0, MURAL_PAGE_SIZE_MAX))} />
       <JsonLd data={faqSchema(FAQ.map((item) => ({ q: item.q, a: item.a })))} />
 
       <section className="relative isolate min-h-[28rem] overflow-hidden sm:min-h-[32rem] lg:min-h-[36rem]">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Filter, Search, SlidersHorizontal, Sticker, X } from "lucide-react";
@@ -133,6 +133,29 @@ function listQuery(query: string, page: number, pageSize: number) {
   return params.toString();
 }
 
+function readBufferedPage(
+  initial: PaginaOportunidades | undefined,
+  query: string,
+  initialQuery: string | undefined,
+  page: number,
+  size: number
+): PaginaOportunidades | null {
+  if (!canHydrateFromServer(initial, query, initialQuery, size)) return null;
+  const start = (page - 1) * size;
+  const end = Math.min(start + size, initial.meta.total);
+  if (start >= end || end > initial.data.length) return null;
+  return {
+    data: initial.data.slice(start, end),
+    meta: { ...initial.meta, page, limit: size, totalPages: Math.ceil(initial.meta.total / size) },
+  };
+}
+
+async function fetchPage(key: string, signal: AbortSignal) {
+  const response = await fetch(`/api/oportunidades?${key}`, { signal });
+  if (!response.ok) throw new Error("Falha ao listar oportunidades.");
+  return (await response.json()) as PaginaOportunidades;
+}
+
 function mergeItems(current: Oportunidade[], incoming: Oportunidade[]) {
   const seen = new Set(current.map((item) => item.id));
   return [...current, ...incoming.filter((item) => !seen.has(item.id))];
@@ -197,10 +220,27 @@ export function OpportunityCatalog({
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const query = searchParams.toString();
+  const moreRef = useRef<HTMLDivElement>(null);
+  const activeMore = useRef<AbortController | null>(null);
+  const nextRequest = useRef<{
+    key: string;
+    controller: AbortController;
+    promise: Promise<PaginaOportunidades>;
+  } | null>(null);
+  const useInitialBuffer = useRef(true);
 
   useEffect(() => {
     let cancelled = false;
+    function resetPagination() {
+      nextRequest.current?.controller.abort();
+      nextRequest.current = null;
+      activeMore.current?.abort();
+      activeMore.current = null;
+    }
     async function load() {
+      resetPagination();
+      useInitialBuffer.current = false;
+      setLoadingMore(false);
       setLoading(true);
       setError(null);
       try {
@@ -228,7 +268,9 @@ export function OpportunityCatalog({
       }
     }
     if (canHydrateFromServer(initialResult, query, initialQuery, pageSize)) {
+      useInitialBuffer.current = true;
       const hydrated = hydrateFromServer(initialResult, pageSize);
+      setLoadingMore(false);
       setResult(hydrated);
       setItems(hydrated.data);
       if (initialTaxonomia) setTaxonomia(initialTaxonomia);
@@ -244,6 +286,7 @@ export function OpportunityCatalog({
     window.addEventListener("oportuna:atualizou", onUpdate);
     return () => {
       cancelled = true;
+      resetPagination();
       window.removeEventListener("oportuna:atualizou", onUpdate);
     };
   }, [query, initialQuery, initialResult, initialTaxonomia, pageSize]);
@@ -360,22 +403,68 @@ export function OpportunityCatalog({
   );
 
   const hasMore = Boolean(result && items.length < result.meta.total);
+  const nextPage = (result?.meta.page ?? 1) + 1;
+
+  useEffect(() => {
+    const button = moreRef.current;
+    if (!button || !hasMore || loading || typeof IntersectionObserver === "undefined") return;
+    if (useInitialBuffer.current && readBufferedPage(initialResult, query, initialQuery, nextPage, pageSize)) return;
+
+    const key = listQuery(query, nextPage, pageSize);
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      if (activeMore.current || nextRequest.current?.key === key) return;
+      const controller = new AbortController();
+      const promise = fetchPage(key, controller.signal);
+      nextRequest.current = { key, controller, promise };
+      void promise.catch(() => {
+        if (nextRequest.current?.controller === controller) nextRequest.current = null;
+      });
+    }, { rootMargin: "600px 0px" });
+    observer.observe(button);
+    return () => {
+      observer.disconnect();
+      if (nextRequest.current?.key === key) {
+        nextRequest.current.controller.abort();
+        nextRequest.current = null;
+      }
+    };
+  }, [hasMore, loading, initialResult, initialQuery, nextPage, pageSize, query]);
 
   async function loadMore() {
-    if (!result || loadingMore || items.length >= result.meta.total) return;
-    const nextPage = Math.floor(items.length / pageSize) + 1;
-    setLoadingMore(true);
+    if (!result || loading || activeMore.current || !hasMore) return;
     setError(null);
+    const buffered = useInitialBuffer.current
+      ? readBufferedPage(initialResult, query, initialQuery, nextPage, pageSize)
+      : null;
+    if (buffered) {
+      setResult(buffered);
+      setItems((current) => mergeItems(current, buffered.data));
+      return;
+    }
+    const key = listQuery(query, nextPage, pageSize);
+    const prefetched = nextRequest.current;
+    if (prefetched && prefetched.key !== key) prefetched.controller.abort();
+    nextRequest.current = null;
+    const pending = prefetched?.key === key ? prefetched : null;
+    const controller = pending?.controller ?? new AbortController();
+    activeMore.current = controller;
+    setLoadingMore(true);
     try {
-      const listRes = await fetch(`/api/oportunidades?${listQuery(query, nextPage, pageSize)}`);
-      if (!listRes.ok) throw new Error("Falha ao listar oportunidades.");
-      const listJson = (await listRes.json()) as PaginaOportunidades;
-      setResult(listJson);
-      setItems((current) => mergeItems(current, listJson.data));
+      const page = await (pending?.promise ?? fetchPage(key, controller.signal));
+      if (controller.signal.aborted) return;
+      setResult(page);
+      setItems((current) => mergeItems(current, page.data));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Erro inesperado.");
+      if (!controller.signal.aborted) {
+        setError(err instanceof Error ? err.message : "Erro inesperado.");
+      }
     } finally {
-      setLoadingMore(false);
+      if (activeMore.current === controller) {
+        activeMore.current = null;
+        setLoadingMore(false);
+      }
     }
   }
 
@@ -480,8 +569,10 @@ export function OpportunityCatalog({
         <p role="status" aria-live="polite" aria-atomic="true" className="text-sm text-muted-foreground">
           {loading
             ? "Carregando oportunidades…"
-            : result
-              ? items.length < result.meta.total
+            : loadingMore
+              ? "Carregando mais oportunidades…"
+              : result
+                ? items.length < result.meta.total
                 ? `${items.length} de ${result.meta.total} ${result.meta.total === 1 ? "oportunidade" : "oportunidades"}`
                 : `${result.meta.total} ${result.meta.total === 1 ? "oportunidade" : "oportunidades"}`
               : null}
@@ -550,7 +641,7 @@ export function OpportunityCatalog({
       ) : null}
 
       {!loading && hasMore ? (
-        <div className="flex justify-center pt-2">
+        <div ref={moreRef} className="flex justify-center pt-2">
           <Button
             variant="outline"
             onClick={() => void loadMore()}
