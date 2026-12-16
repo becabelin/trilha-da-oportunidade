@@ -196,10 +196,11 @@ function getStore(): Store {
   if (!globalForStore.__trilha1000devs2026) {
     globalForStore.__trilha1000devs2026 = createStore();
     sanitizar(globalForStore.__trilha1000devs2026);
-    const seedIds = new Set(SEED.map((item) => item.id));
-    const seedUrls = new Set(SEED.map((item) => item.urlInscricao));
+    const seedsPublicaveis = SEED.filter((item) => !ehPaginaDeReferencia(item.urlInscricao));
+    const seedIds = new Set(seedsPublicaveis.map((item) => item.id));
+    const seedUrls = new Set(seedsPublicaveis.map((item) => item.urlInscricao));
     let added = false;
-    for (const item of SEED) {
+    for (const item of seedsPublicaveis) {
       const current = globalForStore.__trilha1000devs2026.items.get(item.id);
       globalForStore.__trilha1000devs2026.items.set(
         item.id,
