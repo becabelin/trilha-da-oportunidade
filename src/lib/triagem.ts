@@ -142,6 +142,8 @@ const URLS_DE_REFERENCIA = new Set([
   "gov.br/mec/pt-br/acesso-a-informacao/servidores/concurso-publico",
   "gov.br/mec/pt-br/centrais-de-conteudo",
   "gov.br/pt-br/temas-em-destaque",
+  "gov.br/trabalho-e-emprego/pt-br/assuntos/aprendiz",
+  "gov.br/trabalho-e-emprego/pt-br/assuntos/aprendizagem-profissional",
   "mestradoprofissional.fipecafi.org",
   "meutudo.com.br/blog/universidade-gratuita",
   "mulheresdeproduto.com/doar-1",
@@ -160,7 +162,7 @@ const URLS_DE_REFERENCIA = new Set([
   "youtube.com/sistemafirjan",
 ]);
 
-function ehPaginaDeReferencia(url?: string | null) {
+export function ehPaginaDeReferencia(url?: string | null) {
   if (!url) return false;
   try {
     const { hostname, pathname } = new URL(url);
