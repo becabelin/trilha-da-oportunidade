@@ -43,6 +43,13 @@ const secoes = [
     "description": "Compare o que é gratuito, o que dá direito a certificado e o que exige pagamento.",
     "items": [
       [
+        "Stack: resgate um curso de IA gratuitamente",
+        "Stack (Alura e PM3) · Gratuito com certificado",
+        "Escolha um curso online: Lovable, Claude Code ou Cursor AI. São 30 dias de acesso a partir do cadastro, com certificado se você concluir nesse prazo. Resgate até 28 de fevereiro de 2027, às 23h59 (horário de Brasília). O formulário pede nome, e-mail e WhatsApp, sem cartão nem renovação automática.",
+        "https://stack.com.br/resgate-curso-stack/",
+        "Resgatar curso no site da Stack"
+      ],
+      [
         "Introdução à Experiência do Usuário (UX)",
         "FGV · Gratuito",
         "Fundamentos de UX e sua aplicação em produtos digitais. A FGV oferece declaração de participação com a nota exigida no pós-teste, não certificado.",
