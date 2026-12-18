@@ -24,6 +24,20 @@ const secoes = [
     ]
   },
   {
+    "id": "fellowships",
+    "title": "Fellowships profissionais",
+    "description": "Programas com atuação profissional e mentoria. Confira as condições de contratação na fonte oficial.",
+    "items": [
+      [
+        "OpenAI Foundation Fellowship 2027",
+        "Engenharia de software e IA · Trabalho remunerado em tempo integral",
+        "Trabalhe por dois anos na equipe técnica de uma organização sem fins lucrativos, com mentoria técnica da OpenAI. O programa exige pelo menos dois anos de experiência técnica relevante e prática em software e IA aplicada. O Brasil é um dos países com possíveis vagas, sem patrocínio de visto; local, modalidade e salário dependem da organização contratante. Prazo: 7 de janeiro de 2027, às 4h59 no horário de Brasília (6 de janeiro, às 23h59 no horário do Pacífico).",
+        "https://fellowship.sites.openaifoundation.org/apply",
+        "Ver requisitos e inscrição oficial"
+      ]
+    ]
+  },
+  {
     "id": "cursos",
     "title": "Cursos online",
     "description": "Compare o que é gratuito, o que dá direito a certificado e o que exige pagamento.",
