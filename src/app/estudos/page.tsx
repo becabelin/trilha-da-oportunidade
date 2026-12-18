@@ -15,6 +15,13 @@ const secoes = [
     "description": "Acompanhe chamadas de formação e confira a etapa de inscrição em cada anúncio.",
     "items": [
       [
+        "Bolsa para a conferência Open Repositories 2027",
+        "Ibict, UFBA e parceiros · Presencial em Salvador · Inscrições até 17/01/2027",
+        "Conferência sobre repositórios digitais, bibliotecas digitais e ciência aberta, de 6 a 10 de junho de 2027. A bolsa cobre a inscrição e a hospedagem de 5 a 10 de junho. Para selecionados da América do Sul e Central, oferece US$ 1.000 para viagem e despesas relacionadas. Estudantes, pesquisadores e profissionais de áreas relacionadas podem se candidatar. Propor um pôster ou uma apresentação dá prioridade, mas não é obrigatório.",
+        "https://or2027.openrepositories.org/open-repositories-2027-scholarship-program/",
+        "Ver critérios e inscrição oficial"
+      ],
+      [
         "IT For Girls 2027",
         "NTT DATA e WoMakersCode · Pré-inscrição",
         "Programa para mulheres interessadas em tecnologia. Para receber o link da pré-inscrição, comente EU QUERO na publicação da WoMakersCode. Pré-inscrição não garante vaga.",
