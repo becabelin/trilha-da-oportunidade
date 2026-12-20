@@ -15,6 +15,13 @@ const secoes = [
     "description": "Acompanhe chamadas de formação e confira a etapa de inscrição em cada anúncio.",
     "items": [
       [
+        "Voluntariado online da ONU na Bolívia: produção de conteúdo",
+        "Voluntários ONU · Remoto e não remunerado · Prazo: 23/12/2026",
+        "Uma vaga para entrevistar voluntários e transformar seus relatos em histórias e conteúdo digital. São 12 semanas, com dedicação de 16 a 20 horas por semana. Exige espanhol fluente e formação ou experiência em comunicação, design, produção de conteúdo ou áreas afins. Há certificado após a conclusão. Não é vaga de emprego.",
+        "https://app.unv.org/opportunities/1784888021274697",
+        "Ver a oportunidade no portal da ONU"
+      ],
+      [
         "Bolsa para a conferência Open Repositories 2027",
         "Ibict, UFBA e parceiros · Presencial em Salvador · Inscrições até 17/01/2027",
         "Conferência sobre repositórios digitais, bibliotecas digitais e ciência aberta, de 6 a 10 de junho de 2027. A bolsa cobre a inscrição e a hospedagem de 5 a 10 de junho. Para selecionados da América do Sul e Central, oferece US$ 1.000 para viagem e despesas relacionadas. Estudantes, pesquisadores e profissionais de áreas relacionadas podem se candidatar. Propor um pôster ou uma apresentação dá prioridade, mas não é obrigatório.",
