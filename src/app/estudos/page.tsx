@@ -15,6 +15,13 @@ const secoes = [
     "description": "Acompanhe chamadas de formação e confira a etapa de inscrição em cada anúncio.",
     "items": [
       [
+        "Bolsa de doutorado Iseult Honohan 2027",
+        "University College Dublin · Irlanda · Até 15/01/2027, às 14h de Brasília",
+        "Cobre as taxas acadêmicas e oferece € 25 mil por ano por até quatro anos. Aberta também a brasileiros. Para doutorado em Política e Relações Internacionais ou em Ciências Sociais Quantitativas e Computacionais com orientação da SPIRe. A seleção pede proposta de pesquisa e dois contatos de referência acadêmica.",
+        "https://www.ucd.ie/spire/study/prospectivephdstudents/iseulthonohandoctoralscholarship/",
+        "Ver edital e inscrição na UCD"
+      ],
+      [
         "Voluntariado online da ONU na Bolívia: produção de conteúdo",
         "Voluntários ONU · Remoto e não remunerado · Prazo: 23/12/2026",
         "Uma vaga para entrevistar voluntários e transformar seus relatos em histórias e conteúdo digital. São 12 semanas, com dedicação de 16 a 20 horas por semana. Exige espanhol fluente e formação ou experiência em comunicação, design, produção de conteúdo ou áreas afins. Há certificado após a conclusão. Não é vaga de emprego.",
@@ -43,6 +50,13 @@ const secoes = [
     "description": "Programas com atuação profissional e mentoria. Confira as condições de contratação na fonte oficial.",
     "items": [
       [
+        "Loeb Fellowship 2027–2028",
+        "Harvard Graduate School of Design · Cambridge, EUA · Até 06/01/2027, à 1h59 de Brasília",
+        "Um ano acadêmico para profissionais que atuam no ambiente construído ou natural, incluindo urbanismo e liderança cívica. Exige pelo menos oito anos de experiência, três cartas de recomendação e residência em Cambridge durante o programa. O prazo oficial é 5/01 às 23h59 no horário do leste dos EUA.",
+        "https://loebfellowship.gsd.harvard.edu/apply-nominate/how-to-apply/",
+        "Ver requisitos e candidatura em Harvard"
+      ],
+      [
         "OpenAI Foundation Fellowship 2027",
         "Engenharia de software e IA · Trabalho remunerado em tempo integral",
         "Trabalhe por dois anos na equipe técnica de uma organização sem fins lucrativos, com mentoria técnica da OpenAI. O programa exige pelo menos dois anos de experiência técnica relevante e prática em software e IA aplicada. O Brasil é um dos países com possíveis vagas, sem patrocínio de visto; local, modalidade e salário dependem da organização contratante. Prazo: 7 de janeiro de 2027, às 4h59 no horário de Brasília (6 de janeiro, às 23h59 no horário do Pacífico).",
@@ -56,6 +70,13 @@ const secoes = [
     "title": "Cursos online",
     "description": "Compare o que é gratuito, o que dá direito a certificado e o que exige pagamento.",
     "items": [
+      [
+        "UNITAR: formação online em diplomacia para jovens lideranças",
+        "UNITAR (ONU) · Online em inglês · US$ 750 · Até 24/12/2026",
+        "De 4 a 29 de janeiro de 2027, com módulos sobre o sistema ONU, diplomacia, ODS e comunicação intercultural, além de encontros ao vivo. São 30 vagas por ordem de inscrição. O UNITAR informa um canal para consultar bolsas, sem garantir concessão.",
+        "https://event.unitar.org/full-catalog/united-nations-young-leaders-online-training-programme-january-2027",
+        "Ver curso e inscrição no UNITAR"
+      ],
       [
         "Stack: resgate um curso de IA gratuitamente",
         "Stack (Alura e PM3) · Gratuito com certificado",
