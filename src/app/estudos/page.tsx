@@ -15,6 +15,27 @@ const secoes = [
     "description": "Acompanhe chamadas de formação e confira a etapa de inscrição em cada anúncio.",
     "items": [
       [
+        "Best in Design 2027: prêmio internacional de design",
+        "Zlin Design Week · Inscrição gratuita · Até 31/01/2027, 19h59 de Brasília",
+        "Para designers de até 30 anos, individualmente ou em equipe conforme o regulamento. Aceita projetos de design de produto, moda, comunicação e serviços criados após 1º de janeiro de 2025 e inéditos no concurso. Envie uma apresentação do projeto e portfólio em PDF. Prêmios por categoria de € 200 a € 500, com € 1.000 adicionais para o vencedor geral. Final online; festival na República Tcheca em maio.",
+        "https://zlindesignweek.com/2027/en/best-in-design-en/registration/",
+        "Ver regras e inscrição"
+      ],
+      [
+        "Cosmo Hacks 2026: hackathon de tecnologia para estudantes",
+        "Cosmo Hacks · Online e gratuito · Até 18/01/2027, 19h de Brasília",
+        "Estudantes a partir de 13 anos, incluindo graduação e pós-graduação, podem criar aplicativos, sites, jogos ou ferramentas para resolver problemas de estudantes e comunidades. Individual ou equipe de até quatro estudantes da mesma divisão. Exige projeto realizado durante o evento, repositório público e vídeo demonstrativo de 2 a 3 minutos. Há US$ 1.700 em prêmios totais; confira as regras e restrições de elegibilidade no site.",
+        "https://cosmohacks.devpost.com/",
+        "Ver regulamento e inscrição"
+      ],
+      [
+        "FS-ISAC Future Leaders in Cyber: bolsa de US$ 10 mil",
+        "FS-ISAC · Bolsa internacional · Até 08/03/2027",
+        "Bolsa acadêmica de US$ 10 mil paga à instituição de ensino, mentoria e participação em evento regional de cibersegurança. Exige matrícula em curso superior de cibersegurança, segurança da informação ou área relacionada, desempenho equivalente a GPA 3,0, conclusão a partir de maio de 2028, interesse no setor financeiro e autorização para trabalhar na região sem patrocínio de visto.",
+        "https://fsisac.submit.com/show/11",
+        "Ver requisitos e candidatura"
+      ],
+      [
         "Bolsa de doutorado Iseult Honohan 2027",
         "University College Dublin · Irlanda · Até 15/01/2027, às 14h de Brasília",
         "Cobre as taxas acadêmicas e oferece € 25 mil por ano por até quatro anos. Aberta também a brasileiros. Para doutorado em Política e Relações Internacionais ou em Ciências Sociais Quantitativas e Computacionais com orientação da SPIRe. A seleção pede proposta de pesquisa e dois contatos de referência acadêmica.",
@@ -70,6 +91,13 @@ const secoes = [
     "title": "Cursos online",
     "description": "Compare o que é gratuito, o que dá direito a certificado e o que exige pagamento.",
     "items": [
+      [
+        "IFBA Seabra: cursos de verão gratuitos 2027",
+        "IFBA · Remoto e gratuito · Até 31/12/2026",
+        "Onze cursos de extensão com até 40 horas e certificação, incluindo introdução a HTML/CSS, inglês e cinema. Aulas de 11 de janeiro a 5 de fevereiro de 2027, com atividades ao vivo e assíncronas. Seleção por ordem de inscrição, conforme requisitos e vagas de cada curso. É possível escolher até dois cursos com horários compatíveis.",
+        "https://portal.ifba.edu.br/seabra/ifba-seabra-oferece-cursos-de-verao-gratuitos-edicao-2027/",
+        "Ver edital e formulário"
+      ],
       [
         "UNITAR: formação online em diplomacia para jovens lideranças",
         "UNITAR (ONU) · Online em inglês · US$ 750 · Até 24/12/2026",
