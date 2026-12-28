@@ -15,6 +15,13 @@ const secoes = [
     "description": "Acompanhe chamadas de formação e confira a etapa de inscrição em cada anúncio.",
     "items": [
       [
+        "Especialização em Data Science do ITA (CEDS 2027)",
+        "ITA · Online ao vivo · Inscrições previstas de 04 a 24/01/2027",
+        "Pós-graduação lato sensu em ciência de dados, com dez disciplinas (360 horas) e trabalho de conclusão orientado, em 24 meses. Destinada a profissionais graduados, principalmente de áreas quantitativas e de tecnologia; seleção prevista por currículo, carta de motivação e entrevista online. Início das aulas previsto em 12/04/2027. A formatura é presencial em São José dos Campos (SP). O edital e os custos ainda serão divulgados; as inscrições não estão abertas.",
+        "https://ceds.ita.br/turmas/2027/",
+        "Acompanhar o edital no ITA"
+      ],
+      [
         "Bolsa de doutorado Iseult Honohan 2027",
         "University College Dublin · Irlanda · Até 15/01/2027, às 14h de Brasília",
         "Cobre as taxas acadêmicas e oferece € 25 mil por ano por até quatro anos. Aberta também a brasileiros. Para doutorado em Política e Relações Internacionais ou em Ciências Sociais Quantitativas e Computacionais com orientação da SPIRe. A seleção pede proposta de pesquisa e dois contatos de referência acadêmica.",
