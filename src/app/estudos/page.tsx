@@ -15,6 +15,13 @@ const secoes = [
     "description": "Acompanhe chamadas de formação e confira a etapa de inscrição em cada anúncio.",
     "items": [
       [
+        "CIE Global Student Challenge 2027: design, luz e inteligência artificial",
+        "Comissão Internacional de Iluminação (CIE) · Gratuito · Abre em 05/01/2027 · Até 15/03/2027, 19h59 de Brasília",
+        "Competição internacional para estudantes matriculados na graduação, mestrado ou doutorado, de qualquer área. Individualmente ou em equipes de até seis, crie um vídeo de 1 a 3 minutos em inglês (narração ou legendas) sobre luz e iluminação usando IA generativa, com um documento em inglês que explique o processo e declare o uso de IA. Temas incluem cor e percepção, bem-estar e iluminação na arquitetura. Limite de 300 inscrições completas; pode encerrar antes do prazo. Os premiados recebem reconhecimento e certificados; a participação presencial na China não é necessária para receber a premiação.",
+        "https://nanjing2027.cie.co.at/cie-global-student-challenge-2027/",
+        "Ver regras e abertura das inscrições"
+      ],
+      [
         "Best in Design 2027: prêmio internacional de design",
         "Zlin Design Week · Inscrição gratuita · Até 31/01/2027, 19h59 de Brasília",
         "Para designers de até 30 anos, individualmente ou em equipe conforme o regulamento. Aceita projetos de design de produto, moda, comunicação e serviços criados após 1º de janeiro de 2025 e inéditos no concurso. Envie uma apresentação do projeto e portfólio em PDF. Prêmios por categoria de € 200 a € 500, com € 1.000 adicionais para o vencedor geral. Final online; festival na República Tcheca em maio.",
