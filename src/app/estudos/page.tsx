@@ -15,6 +15,13 @@ const secoes = [
     "description": "Acompanhe chamadas de formação e confira a etapa de inscrição em cada anúncio.",
     "items": [
       [
+        "Conexão Pernambuco–Sichuan 2027: bolsas de estudo na China",
+        "FACEPE e SECTI-PE · 30 vagas com bolsa · Abre em 15/01/2027 · Até 17/04/2027, 23h59 de Recife",
+        "Graduação (4 a 5 anos), mestrado (3 anos) e doutorado (4 anos, conforme oferta) em três universidades de Sichuan, com início previsto em setembro. Para brasileiros naturais de Pernambuco ou que concluíram ensino médio, graduação ou mestrado em instituição sediada no estado. Há cursos de design industrial, computação, IA e segurança da informação; a proficiência em inglês ou chinês varia conforme a instituição. Além da bolsa acadêmica, auxílio FACEPE para passagens de ida e volta de até R$ 25 mil, seguro de saúde de R$ 600/mês e instalação de R$ 2.400 (graduação/mestrado) ou R$ 3.410 (doutorado). Confira as regras sobre trabalho remunerado, documentação e despesas não cobertas; não é mobilidade curta.",
+        "https://www2.facepe.br/wp-content/uploads/2026/12/Edital_42_2026_Pernambuco-Sichuan.docx.pdf",
+        "Ver edital 42/2026 e instruções de inscrição"
+      ],
+      [
         "CIE Global Student Challenge 2027: design, luz e inteligência artificial",
         "Comissão Internacional de Iluminação (CIE) · Gratuito · Abre em 05/01/2027 · Até 15/03/2027, 19h59 de Brasília",
         "Competição internacional para estudantes matriculados na graduação, mestrado ou doutorado, de qualquer área. Individualmente ou em equipes de até seis, crie um vídeo de 1 a 3 minutos em inglês (narração ou legendas) sobre luz e iluminação usando IA generativa, com um documento em inglês que explique o processo e declare o uso de IA. Temas incluem cor e percepção, bem-estar e iluminação na arquitetura. Limite de 300 inscrições completas; pode encerrar antes do prazo. Os premiados recebem reconhecimento e certificados; a participação presencial na China não é necessária para receber a premiação.",
